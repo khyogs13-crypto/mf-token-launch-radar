@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRETOKEN PULSE — the token launch radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">TOKEN LAUNCH RADAR · SEALED DEFILLAMA SNAPSHOT</p>
+    <h1>PRETOKEN <span>PULSE</span></h1>
+    <p class="lede">Every protocol whose token does not exist yet — wrapped, staked and bridged
+      products of live tokens filtered out — priced at the multiple its trading peers carry,
+      scored for conviction, and paired with a concrete farm plan.</p>
+    <div class="formula">implied value = TVL × category multiple × momentum × breadth × maturity</div>
+    <div class="stat-tiles" id="statTiles"></div>
+  </div>
+  <div class="radar-wrap" aria-hidden="true">
+    <svg id="radarSvg" viewBox="0 0 360 360" role="img"></svg>
+    <p class="radar-caption">Top 40 blips · nearer the centre = larger implied value · colour = tier</p>
+  </div>
+</header>
+
+<section class="podium" id="podium" aria-label="Top three launches"></section>
+
+<section class="controls" aria-label="Board controls">
+  <label class="search-box">Search
+    <input id="searchInput" type="search" placeholder="protocol, category, chain…">
+  </label>
+  <label>Category <select id="categorySelect"></select></label>
+  <label>Chain <select id="chainSelect"></select></label>
+  <label>Tier
+    <select id="tierSelect">
+      <option value="">All tiers</option><option>S</option><option>A</option>
+      <option>B</option><option>C</option>
+    </select>
+  </label>
+  <label>Sort by
+    <select id="sortSelect">
+      <option value="rank">Implied value</option>
+      <option value="conviction">Conviction</option>
+      <option value="tvl">TVL</option>
+      <option value="momentum">7d momentum</option>
+      <option value="age">Oldest first</option>
+    </select>
+  </label>
+  <label class="toggle"><input id="watchlistToggle" type="checkbox"> Watchlist only (≥$50M)</label>
+  <p class="result-count" id="resultCount"></p>
+</section>
+
+<main class="board-layout">
+  <section class="board" aria-label="Ranked board">
+    <div class="board-head">
+      <span>#</span><span>Protocol</span><span>Implied launch value</span>
+      <span>TVL</span><span>7d</span><span>Conviction</span>
+    </div>
+    <div id="boardRows"></div>
+    <button id="showMoreButton" type="button">Show more protocols</button>
+  </section>
+  <aside class="detail" id="detailPanel" aria-label="Protocol detail"></aside>
+</main>
+
+<section class="categories">
+  <h2>Where the unlaunched value sits</h2>
+  <p class="section-note">Category totals across the board. The multiple is the median
+    market-cap/TVL of that category's token-bearing peers, shrunk toward the global median
+    when the peer set is thin — thin categories whisper, deep ones speak.</p>
+  <div class="category-grid" id="categoryGrid"></div>
+</section>
+
+<section class="method">
+  <h2>How to read this radar</h2>
+  <div class="method-grid">
+    <article><h3>1 · Who is pre-token?</h3><p>No CoinGecko id and no ticker, and not a wrapped,
+      staked, bridged or exchange product of a token that already trades. Versioned sequels
+      (…V2, …2.0) are excluded too: their token usually exists under the first name.</p></article>
+    <article><h3>2 · What would it be worth?</h3><p>TVL times the category's peer multiple,
+      nudged by 7-day momentum (0.85–1.15×), chain breadth (up to 1.16×) and maturity
+      (0.82–1.00×). Every factor is printed on the detail view; multiply them yourself.</p></article>
+    <article><h3>3 · How sure are we?</h3><p>Conviction scores size (40), momentum (20),
+      breadth (15), maturity (15) and category heat (10). A giant cooling protocol can rank
+      first on value and still score below a smaller, surging one. Farm the overlap.</p></article>
+    <article><h3>4 · What do I do?</h3><p>Each detail view carries a six-step farm plan tuned
+      to the category: the core action, a second surface, chain choice, credential claims,
+      and the exit trigger. Implied value is a pricing exercise, not a promise — a token may
+      never launch. Not financial advice.</p></article>
+  </div>
+  <p class="foot-note" id="footNote"></p>
+</section>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
